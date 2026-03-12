@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ink & Soul | Tattoo Art Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Plus+Jakarta+Sans:wght@300;400;700&family=Outfit:wght@900&display=swap');
+
+        :root {
+            --ink-black: #080808;
+            --tattoo-red: #8b0000;
+            --skin-tone: #e5c29f; 
+        }
+
+        body {
+            background-color: var(--ink-black);
+            color: #d1d1d1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            font-size: 14px;                                          
+        }
+
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .brand-reveal {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: clamp(2.5rem, 12vw, 8rem);
+            color: var(--tattoo-red);
+            opacity: 0;
+            filter: blur(20px);
+            animation: reveal-text 2s forwards ease-in-out;
+        }
+
+        @keyframes reveal-text {
+            0% { opacity: 0; filter: blur(20px); transform: scale(0.8); }
+            50% { opacity: 1; filter: blur(0); transform: scale(1.1); }
+            100% { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+
+        .studio-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(8, 8, 8, 0.8), rgba(8, 8, 8, 0.9)),
+                url('https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&q=80&w=2071');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);      
+            grid-auto-rows: 200px;
+            gap: 15px;
+        }
+
+        .masonry-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .masonry-item:nth-child(3n) { grid-row: span 2; }
+        .masonry-item:nth-child(4n) { grid-column: span 1; }
+
+        .masonry-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .masonry-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .masonry-item:hover {
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.3);
+            border-color: var(--tattoo-red);
+            z-index: 10;
+        }
+
+        .glass-panel {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+
+        .custom-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 10px;
+            width: 100%;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .custom-input:focus {
+            border-color: var(--tattoo-red);
+            background: rgba(139, 0, 0, 0.05);
+        }
+
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--tattoo-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s;
+        }
+  @media (hover: hover) {
+            .masonry-item:hover img {
+                filter: grayscale(0%);
+                transform: scale(1.05);
+            }
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                grid-auto-rows: 200px;
+                gap: 15px;
+            }
+             #cursor { display: block; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="cursor"></div>
+
+    <div id="intro-overlay">
+        <h1 class="brand-reveal">Ink & Soul</h1>
+    </div>
+
+    <div class="studio-bg"></div>
+
+    <nav class="fixed top-0 w-full z-50 p-4 md:p-6 flex justify-between items-center bg-gradient-to-b from-black to-transparent">
+        <div class="font-['UnifrakturMaguntia'] text-2xl md:text-3xl text-red-700">I&S</div>
+        <div class="flex gap-4 md:gap-6 font-bold uppercase nav-link">
+            <a href="#gallery" class="hover:text-red-600 transition">Galeri</a>
+            <a href="#prices" class="hover:text-red-600 transition">Fiyatlar</a>
+            <a href="#booking" class="bg-red-700/80 px-3 py-1.5 rounded text-white">Randevu</a>
+        </div>
+    </nav>
+
+    <main class="relative pt-32 px-6 max-w-7xl mx-auto">
+        
+        <section class="mb-24 text-center">
+            <h2 class="text-6xl md:text-9xl font-['Outfit'] font-black uppercase tracking-tighter mb-4">Mürekkep <br> <span class="text-red-700">Ruhla Buluşur</span></h2>
+            <p class="text-gray-400 max-w-lg mx-auto text-sm leading-relaxed">
+                Her çizgi bir hikaye, her gölge bir derinlik. Vücudunuzu bir tuvale, hayatınızı bir sanat eserine dönüştürüyoruz.
+            </p>
+        </section>
+
+        <section id="gallery" class="mb-32">
+            <h3 class="text-sm font-bold uppercase tracking-[0.4em] mb-12 text-center text-red-600">Portfolyo / Sanat Eserleri</h3>
+            <div class="masonry-grid">
+                <div class="masonry-item"><img src="images/tattoo-1.jpg" alt="Tattoo 1"></div>
+                <div class="masonry-item"><img src="images/tattoo-2.jpg" alt="Tattoo 2"></div>
+                <div class="masonry-item"><img src="images/tattoo-3.jpg" alt="Tattoo 3"></div>
+                <div class="masonry-item"><img src="images/tattoo-4.jpg" alt="Tattoo 4"></div>
+                <div class="masonry-item"><img src="images/tattoo-5.jpg" alt="Tattoo 5"></div>
+                <div class="masonry-item"><img src="images/tattoo-6.jpg" alt="Tattoo 6"></div>
+                <div class="masonry-item"><img src="images/tattoo-7.jpg" alt="Tattoo 7"></div>
+                <div class="masonry-item"><img src="images/tattoo-8.jpg" alt="Tattoo 8"></div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-32 items-start">
+            
+            <section id="prices" class="glass-panel p-8 md:p-12">
+                <h3 class="text-3xl font-black mb-8 border-l-4 border-red-700 pl-4">Fiyat Rehberi</h3>
+                <div class="space-y-8">
+                    <div class="flex justify-between items-end border-b border-white/5 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Minimal Tasarımlar</h4>
+                            <p class="text-xs text-gray-500">5cm x 5cm'e kadar basit çizimler</p>
+                        </div>
+                        <span class="text-red-600 font-bold">1.500₺ +</span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-white/5 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Blackwork / Dotwork</h4>
+                            <p class="text-xs text-gray-500">Detaylı gölgelendirme ve doku</p>
+                        </div>
+                        <span class="text-red-600 font-bold">3.000₺ +</span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-white/5 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Tam Kol / Sırt</h4>
+                            <p class="text-xs text-gray-500">Seans bazlı büyük çalışmalar</p>
+                        </div>
+                        <span class="text-red-600 font-bold">8.000₺ / Seans</span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-white/5 pb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Özel Tasarım (Custom)</h4>
+                            <p class="text-xs text-gray-500">Size özel çizim ve danışmanlık</p>
+                        </div>
+                        <span class="text-red-600 font-bold">+500₺</span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-600 mt-8 italic text-center">** Kesin fiyatlandırma uygulama öncesi konsültasyonda belirlenir.</p>
+            </section>
+
+            <section id="booking" class="glass-panel p-8 md:p-12">
+                <h3 class="text-3xl font-black mb-8 border-l-4 border-red-700 pl-4">Randevu Talep</h3>
+                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Randevu talebiniz başarıyla alındı! Sanatçı sizinle iletişime geçecek.');">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="Ad Soyad" class="custom-input" required>
+                        <input type="tel" placeholder="05XX XXX XX XX" class="custom-input" required>
+                    </div>
+                    <input type="email" placeholder="E-posta Adresi" class="custom-input" required>
+                    <select class="custom-input">
+                        <option>Stil Seçiniz</option>
+                        <option>Minimalist</option>
+                        <option>Realistik</option>
+                        <option>Old School</option>
+                        <option>Tribal</option>
+                    </select>
+                    <textarea placeholder="Fikrinizden kısaca bahsedin..." class="custom-input h-32"></textarea>
+                    <button type="submit" class="w-full py-4 bg-red-700 hover:bg-red-800 transition rounded-xl font-bold uppercase tracking-widest text-sm shadow-lg shadow-red-900/20">
+                        Sanat Yolculuğunu Başlat
+                    </button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-black py-16 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="font-['UnifrakturMaguntia'] text-4xl text-white mb-2">Ink & Soul</h4>
+                <p class="text-gray-600 text-xs">Nişantaşı, İstanbul / Türkiye</p>
+            </div>
+
+            <div class="flex gap-6">
+                <a href="https://instagram.com/merveayliz" target="_blank" class="flex items-center gap-2 hover:text-red-600 transition">
+                    <i data-lucide="instagram" size="20"></i>
+                    <span class="text-xs font-bold">@merveayliz</span>
+                </a>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <i data-lucide="phone" size="20"></i>
+                    <span class="text-xs font-bold">+90 532 000 00 00</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <p class="text-[10px] text-gray-700 uppercase tracking-widest mb-2">Designed & Coded by</p>
+                <a href="https://www.linkedin.com/in/ayliz-azaklı-74579b318/" target="_blank" class="text-sm font-black bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent hover:scale-105 inline-block transition">
+                    AylizDev
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro-overlay');
+                intro.style.transform = 'translateY(-100%)';
+                document.body.style.overflow = 'auto';
+            }, 2500);
+        });
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
